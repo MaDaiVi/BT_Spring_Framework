@@ -1,71 +1,46 @@
+
 package com.example.demo.controller;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Map;
-
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 import com.example.demo.entity.User;
+import com.example.demo.service.CategoryService;
+import com.example.demo.service.ProductService;
 
 import jakarta.servlet.http.HttpSession;
 
 @Controller
 public class HomeController {
 
-    @GetMapping("/home")
-    public String home(HttpSession session, Model model) {
+	@Autowired
+	private CategoryService categoryService;
 
-        if (session.getAttribute("account") == null) {
-            return "redirect:/login";
-        }
+	@Autowired
+	private ProductService productService;
 
-        User account = (User) session.getAttribute("account");
+	@GetMapping("/home")
+	public String home(HttpSession session, Model model) {
 
-        model.addAttribute("account", account);
+		if (session.getAttribute("account") == null) {
+			return "redirect:/login";
+		}
 
-        boolean isAdmin = "ADMIN".equals(account.getRole());
-        model.addAttribute("isAdmin", isAdmin);
+		User account = (User) session.getAttribute("account");
 
-        // Danh sách sản phẩm mẫu
-        List<Map<String, Object>> products = new ArrayList<>();
+		model.addAttribute("account", account);
 
-        products.add(Map.of(
-                "id", 1,
-                "name", "Arduino Uno R3",
-                "price", 150000,
-                "stock", 25,
-                "image", "https://placehold.co/300x200?text=Arduino+Uno"
-        ));
+		boolean isAdmin = "ADMIN".equals(account.getRole());
+		model.addAttribute("isAdmin", isAdmin);
 
-        products.add(Map.of(
-                "id", 2,
-                "name", "ESP32 DevKit V1",
-                "price", 120000,
-                "stock", 18,
-                "image", "https://placehold.co/300x200?text=ESP32"
-        ));
+		// Lấy sản phẩm từ database
+		model.addAttribute("products", productService.getAllProducts());
 
-        products.add(Map.of(
-                "id", 3,
-                "name", "Arduino Nano",
-                "price", 85000,
-                "stock", 30,
-                "image", "https://placehold.co/300x200?text=Arduino+Nano"
-        ));
+		// Lấy danh mục từ database
+		model.addAttribute("categories", categoryService.getAllCategories());
 
-        products.add(Map.of(
-                "id", 4,
-                "name", "Cảm biến nhiệt độ DHT11",
-                "price", 35000,
-                "stock", 40,
-                "image", "https://placehold.co/300x200?text=DHT11"
-        ));
-
-        model.addAttribute("products", products);
-
-        return "home";
-    }
+		return "home";
+	}
 }

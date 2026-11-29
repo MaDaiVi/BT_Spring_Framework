@@ -1,0 +1,133 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quản lý người dùng</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+	<header class="admin-header">
+		<div class="admin-logo">
+			<h2>Quản lý cửa hàng</h2>
+		</div>
+
+		<div class="admin-header-actions">
+			<span class="admin-label">ADMIN</span> <a th:href="@{/home}"
+				class="btn-back-home">Về trang chủ</a>
+		</div>
+	</header>
+
+	<main class="admin-container">
+
+		<section class="admin-welcome">
+			<h1>Quản lý người dùng</h1>
+			<p>Quản lý tài khoản và phân quyền người dùng trong hệ thống.</p>
+		</section>
+
+		<section class="admin-content">
+
+			<div class="admin-page-heading">
+				<div>
+					<h2>Danh sách người dùng</h2>
+					<p>Thông tin tất cả tài khoản trong hệ thống</p>
+				</div>
+
+				<a th:href="@{/admin/users/add}" class="admin-btn-primary"> +
+					Thêm người dùng </a>
+			</div>
+
+			<!-- Tìm kiếm -->
+			<form th:action="@{/admin/users}" method="get"
+				class="admin-search-form">
+
+				<input type="text" name="keyword" th:value="${keyword}"
+					placeholder="Tìm theo họ tên, username hoặc email...">
+
+				<button type="submit">Tìm kiếm</button>
+
+				<a th:href="@{/admin/users}" class="admin-btn-cancel"> Làm mới </a>
+			</form>
+
+			<!-- Bảng người dùng -->
+			<div class="admin-table-wrapper">
+				<table class="admin-table">
+
+					<thead>
+						<tr>
+							<th>ID</th>
+							<th>Họ và tên</th>
+							<th>Username</th>
+							<th>Email</th>
+							<th>Vai trò</th>
+							<th>Thao tác</th>
+						</tr>
+					</thead>
+
+					<tbody>
+						<tr th:each="user : ${users}">
+							<td th:text="${user.id}"></td>
+
+							<td th:text="${user.fullName}"></td>
+
+							<td th:text="${user.username}"></td>
+
+							<td th:text="${user.email}"></td>
+
+							<td><span th:if="${user.role == 'ADMIN'}"
+								class="user-role admin-role"> ADMIN </span> <span
+								th:if="${user.role == 'USER'}" class="user-role"> USER </span></td>
+
+							<td class="admin-table-actions">
+								<!-- Chỉ hiện Sửa nếu không phải mdviz --> <a
+								th:if="${user.username != 'mdviz'}"
+								th:href="@{/admin/users/edit/{id}(id=${user.id})}"
+								class="btn-edit"> Sửa </a> <!-- Chỉ hiện Xóa nếu không phải mdviz -->
+								<form th:if="${user.username != 'mdviz'}"
+									th:action="@{/admin/users/delete/{id}(id=${user.id})}"
+									method="post"
+									onsubmit="return confirm('Bạn có chắc chắn muốn xóa người dùng này?');">
+
+									<button type="submit" class="btn-delete">Xóa</button>
+
+								</form> <!-- Hiển thị trạng thái tài khoản gốc --> <span
+								th:if="${user.username == 'mdviz'}"> Tài khoản ADMIN gốc
+							</span>
+
+							</td>
+						</tr>
+
+						<tr th:if="${#lists.isEmpty(users)}">
+							<td colspan="6" style="text-align: center;">Không tìm thấy
+								người dùng nào.</td>
+						</tr>
+					</tbody>
+
+				</table>
+			</div>
+
+			<!-- Phân trang -->
+			<div class="admin-pagination" th:if="${totalPages > 1}">
+
+				<a th:if="${currentPage > 0}"
+					th:href="@{/admin/users(page=${currentPage - 1}, keyword=${keyword})}">
+					&laquo; Trước </a> <span
+					th:each="i : ${#numbers.sequence(0, totalPages - 1)}"> <a
+					th:href="@{/admin/users(page=${i}, keyword=${keyword})}"
+					th:text="${i + 1}"
+					th:classappend="${i == currentPage} ? 'active' : ''"> </a>
+
+				</span> <a th:if="${currentPage < totalPages - 1}"
+					th:href="@{/admin/users(page=${currentPage + 1}, keyword=${keyword})}">
+					Sau &raquo; </a>
+
+			</div>
+
+		</section>
+
+	</main>
+
+</body>
+</html>

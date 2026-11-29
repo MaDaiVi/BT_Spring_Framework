@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danh mục - Electronic Store</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+	<header class="admin-header">
+
+		<div class="admin-logo">Electronic Store</div>
+
+		<div class="admin-header-actions">
+			<span class="admin-label">ADMIN</span> <a th:href="@{/home}"
+				class="btn-back-home"> Quay lại trang chủ </a>
+		</div>
+
+	</header>
+
+	<main class="admin-container">
+
+		<section class="admin-welcome">
+			<h1
+				th:text="${category.id == 0 ? 'Thêm danh mục mới' : 'Cập nhật danh mục'}">
+			</h1>
+
+			<p>Vui lòng nhập đầy đủ thông tin danh mục sản phẩm.</p>
+		</section>
+
+		<section class="admin-form-content">
+
+			<div class="admin-form-heading">
+				<h2>Thông tin danh mục</h2>
+
+				<p>Các trường thông tin bên dưới dùng để quản lý danh mục.</p>
+			</div>
+
+			<form th:action="@{/admin/categories/save}" th:object="${category}"
+				method="post">
+
+				<input type="hidden" th:field="*{id}">
+
+				<div class="admin-form-group">
+
+					<label for="name">Tên danh mục</label> <input type="text" id="name"
+						th:field="*{name}" placeholder="Ví dụ: Điện thoại, Laptop..."
+						required>
+
+				</div>
+
+				<div class="admin-form-group">
+
+					<label for="description">Mô tả danh mục</label>
+
+					<textarea id="description" th:field="*{description}"
+						placeholder="Nhập mô tả cho danh mục..." rows="5">
+                    </textarea>
+
+				</div>
+
+				<div class="admin-form-actions">
+
+					<a th:href="@{/admin/categories}" class="admin-btn-cancel"> Hủy
+					</a>
+
+					<button type="submit" class="admin-btn-primary">
+						<span
+							th:text="${category.id == 0 ? 'Thêm danh mục' : 'Lưu thay đổi'}">
+						</span>
+					</button>
+
+				</div>
+
+			</form>
+
+		</section>
+
+	</main>
+
+</body>
+</html>

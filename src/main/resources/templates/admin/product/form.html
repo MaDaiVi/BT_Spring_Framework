@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thông tin sản phẩm - Electronic Store</title>
+<link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+	<header class="admin-header">
+
+		<div class="admin-logo">Electronic Store</div>
+
+		<div class="admin-header-actions">
+			<span class="admin-label">ADMIN</span> <a
+				th:href="@{/admin/products}" class="btn-back-home"> Quay lại
+				danh sách </a>
+		</div>
+
+	</header>
+
+	<main class="admin-container">
+
+		<section class="admin-welcome">
+			<h1
+				th:text="${product.id == 0 ? 'Thêm sản phẩm mới' : 'Cập nhật sản phẩm'}">
+				Thông tin sản phẩm</h1>
+
+			<p>Nhập thông tin chi tiết của sản phẩm.</p>
+		</section>
+
+		<section class="admin-content">
+
+			<div class="admin-form-content">
+
+				<h2 class="admin-form-heading"
+					th:text="${product.id == 0 ? 'Thông tin sản phẩm mới' : 'Chỉnh sửa thông tin sản phẩm'}">
+					Thông tin sản phẩm</h2>
+
+				<form th:action="@{/admin/products/save}" th:object="${product}"
+					method="post" enctype="multipart/form-data">
+
+					<input type="hidden" th:field="*{id}">
+
+					<div class="admin-form-group">
+						<label for="name">Tên sản phẩm</label> <input type="text"
+							id="name" th:field="*{name}" placeholder="Nhập tên sản phẩm"
+							required>
+					</div>
+
+					<div class="admin-form-group">
+						<label for="description">Mô tả sản phẩm</label>
+
+						<textarea id="description" th:field="*{description}" rows="4"
+							placeholder="Nhập mô tả sản phẩm">
+                        </textarea>
+					</div>
+
+					<div class="admin-form-group">
+						<label for="price">Giá bán (VNĐ)</label> <input type="number"
+							id="price" th:field="*{price}" min="0" step="1000"
+							placeholder="Ví dụ: 150000" required>
+					</div>
+
+					<div class="admin-form-group">
+						<label for="stock">Số lượng tồn kho</label> <input type="number"
+							id="stock" th:field="*{stock}" min="0"
+							placeholder="Nhập số lượng" required>
+					</div>
+
+					<div class="admin-form-group">
+						<label for="category">Danh mục sản phẩm</label> <select
+							id="category" name="categoryId" required>
+
+							<option value="">-- Chọn danh mục --</option>
+
+							<option th:each="category : ${categories}"
+								th:value="${category.id}" th:text="${category.name}"
+								th:selected="${product.category != null and product.category.id == category.id}">
+							</option>
+
+						</select>
+					</div>
+
+					<div class="admin-form-group">
+						<label for="image">Hình ảnh sản phẩm</label> <input type="file"
+							id="image" name="image" accept="image/*"> <small>
+							Chọn hình ảnh từ máy tính. Ảnh sẽ được tải lên Cloudinary. </small>
+					</div>
+
+					<div class="admin-form-group"
+						th:if="${product.imageUrl != null and !product.imageUrl.isEmpty()}">
+
+						<label>Ảnh hiện tại</label> <img th:src="${product.imageUrl}"
+							alt="Ảnh sản phẩm hiện tại" class="admin-product-preview">
+
+					</div>
+
+					<div class="admin-form-actions">
+
+						<a th:href="@{/admin/products}" class="admin-btn-cancel"> Hủy
+						</a>
+
+						<button type="submit" class="admin-btn-primary"
+							th:text="${product.id == 0 ? 'Thêm sản phẩm' : 'Cập nhật sản phẩm'}">
+							Lưu sản phẩm</button>
+
+					</div>
+
+				</form>
+
+			</div>
+
+		</section>
+
+	</main>
+
+</body>
+</html>
