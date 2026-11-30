@@ -1,0 +1,141 @@
+/* =========================
+   HEADER
+========================= */
+.main-header {
+	background: linear-gradient(135deg, #1e3c72, #2a5298);
+	color: white;
+	padding: 18px 0;
+	box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+}
+
+.header-container {
+	width: 90%;
+	max-width: 1300px;
+	margin: auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 25px;
+}
+
+.header-left {
+	display: flex;
+	align-items: center;
+	gap: 15px;
+}
+
+.header-avatar {
+	width: 65px;
+	height: 65px;
+	border-radius: 50%;
+	object-fit: cover;
+	border: 3px solid white;
+}
+
+.header-info h2 {
+	margin: 0;
+	font-size: 23px;
+}
+
+.header-info p {
+	margin: 5px 0 0;
+	font-size: 13px;
+	opacity: 0.85;
+}
+
+.header-nav {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.header-nav a {
+	color: white;
+	text-decoration: none;
+	padding: 10px 13px;
+	border-radius: 6px;
+	font-size: 14px;
+	transition: 0.2s;
+}
+
+.header-nav a:hover {
+	background: rgba(255, 255, 255, 0.2);
+}
+
+/* =========================
+   FOOTER
+========================= */
+.main-footer {
+	margin-top: 50px;
+	padding: 30px 0 15px;
+	background: #1e293b;
+	color: #e2e8f0;
+}
+
+.footer-container {
+	width: 90%;
+	max-width: 1300px;
+	margin: auto;
+	text-align: center;
+}
+
+.footer-container h3 {
+	margin: 0 0 15px;
+	color: white;
+}
+
+.footer-container p {
+	margin: 7px 0;
+	font-size: 14px;
+}
+
+.footer-container .copyright {
+	margin-top: 20px;
+	padding-top: 15px;
+	border-top: 1px solid rgba(255, 255, 255, 0.15);
+	font-size: 13px;
+	color: #94a3b8;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media ( max-width : 768px) {
+	.header-container {
+		flex-direction: column;
+		text-align: center;
+	}
+	.header-left {
+		flex-direction: column;
+	}
+	.header-nav {
+		justify-content: center;
+	}
+}
+
+/* Thông tin người dùng trên Header */
+.header-user {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	color: white;
+	font-size: 14px;
+}
+
+.header-user .role-badge {
+	padding: 5px 10px;
+	border-radius: 15px;
+	font-size: 12px;
+	font-weight: bold;
+}
+
+.header-user .admin-role {
+	background: #fef3c7;
+	color: #92400e;
+}
+
+.header-user .user-role {
+	background: #dcfce7;
+	color: #166534;
+}

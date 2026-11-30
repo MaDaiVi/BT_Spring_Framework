@@ -63,6 +63,8 @@ public class ProductController {
 		if (!isAdmin(session)) {
 			return "redirect:/home";
 		}
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 
 		int pageSize = 2;
 
@@ -82,13 +84,18 @@ public class ProductController {
 	@GetMapping("/add")
 	public String showAddForm(HttpSession session, Model model) {
 
-		if (!isAdmin(session)) {
-			if (session.getAttribute("account") == null) {
-				return "redirect:/login";
-			}
+		User account = (User) session.getAttribute("account");
 
+		if (account == null) {
+			return "redirect:/login";
+		}
+
+		if (!isAdmin(session)) {
 			return "redirect:/home";
 		}
+
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 
 		model.addAttribute("product", new Product());
 		model.addAttribute("categories", productService.getAllCategories());
@@ -100,11 +107,13 @@ public class ProductController {
 	@GetMapping("/edit/{id}")
 	public String showEditForm(@PathVariable("id") int id, HttpSession session, Model model) {
 
-		if (!isAdmin(session)) {
-			if (session.getAttribute("account") == null) {
-				return "redirect:/login";
-			}
+		User account = (User) session.getAttribute("account");
 
+		if (account == null) {
+			return "redirect:/login";
+		}
+
+		if (!isAdmin(session)) {
 			return "redirect:/home";
 		}
 
@@ -113,6 +122,9 @@ public class ProductController {
 		if (product == null) {
 			return "redirect:/admin/products";
 		}
+
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 
 		model.addAttribute("product", product);
 		model.addAttribute("categories", productService.getAllCategories());

@@ -31,7 +31,6 @@ public class CategoryController {
 	@Autowired
 	private CategoryService categoryService;
 
-	// Hiển thị danh sách Category
 	@GetMapping
 	public String listCategories(@RequestParam(name = "keyword", defaultValue = "") String keyword,
 			@RequestParam(name = "page", defaultValue = "0") int page, HttpSession session, Model model) {
@@ -45,17 +44,15 @@ public class CategoryController {
 		if (!"ADMIN".equals(user.getRole())) {
 			return "redirect:/home";
 		}
+		model.addAttribute("account", user);
+		model.addAttribute("isAdmin", true);
 
-		// Số danh mục hiển thị trên mỗi trang
 		int pageSize = 2;
 
-		// Tạo thông tin phân trang
 		Pageable pageable = PageRequest.of(page, pageSize);
 
-		// Tìm kiếm danh mục theo tên và phân trang
 		Page<Category> categoryPage = categoryService.searchCategories(keyword, pageable);
 
-		// Gửi dữ liệu sang Thymeleaf
 		model.addAttribute("categories", categoryPage.getContent());
 		model.addAttribute("keyword", keyword);
 		model.addAttribute("currentPage", page);
@@ -64,7 +61,6 @@ public class CategoryController {
 		return "admin/category/list";
 	}
 
-	// Hiển thị form thêm Category
 	@GetMapping("/add")
 	public String showAddForm(HttpSession session, Model model) {
 
@@ -77,13 +73,14 @@ public class CategoryController {
 		if (!"ADMIN".equals(account.getRole())) {
 			return "redirect:/home";
 		}
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 
 		model.addAttribute("category", new Category());
 
 		return "admin/category/form";
 	}
 
-	// Xử lý thêm Category
 	@PostMapping("/save")
 	public String saveCategory(@ModelAttribute("category") Category category, HttpSession session) {
 
@@ -102,7 +99,6 @@ public class CategoryController {
 		return "redirect:/admin/categories";
 	}
 
-	// Hiển thị form sửa Category
 	@GetMapping("/edit/{id}")
 	public String showEditForm(@PathVariable("id") int id, HttpSession session, Model model) {
 
@@ -115,6 +111,8 @@ public class CategoryController {
 		if (!"ADMIN".equals(account.getRole())) {
 			return "redirect:/home";
 		}
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 
 		Category category = categoryService.getCategoryById(id);
 
@@ -127,7 +125,6 @@ public class CategoryController {
 		return "admin/category/form";
 	}
 
-	// Xóa Category
 	@PostMapping("/delete/{id}")
 	public String deleteCategory(@PathVariable("id") int id, HttpSession session) {
 

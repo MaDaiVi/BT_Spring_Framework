@@ -7,20 +7,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Danh mục - Electronic Store</title>
 <link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/common.css}">
 </head>
 
 <body>
 
-	<header class="admin-header">
-
-		<div class="admin-logo">Electronic Store</div>
-
-		<div class="admin-header-actions">
-			<span class="admin-label">ADMIN</span> <a th:href="@{/home}"
-				class="btn-back-home"> Quay lại trang chủ </a>
-		</div>
-
-	</header>
+	<header th:replace="~{fragments/header :: header}"></header>
 
 	<main class="admin-container">
 
@@ -81,6 +73,7 @@
 		</section>
 
 	</main>
+	<footer th:replace="~{fragments/footer :: footer}"></footer>
 
 </body>
 </html>

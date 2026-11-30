@@ -63,4 +63,22 @@ public class ProductService {
 	public java.util.List<Product> getAllProducts() {
 	    return productRepository.findAll();
 	}
+
+    // Tìm kiếm và lọc sản phẩm dành cho trang chủ
+    public Page<Product> searchHomeProducts(
+            String keyword,
+            Integer categoryId,
+            Pageable pageable) {
+
+        if (keyword == null) {
+            keyword = "";
+        }
+
+        return productRepository.searchHomeProducts(
+                keyword,
+                categoryId,
+                pageable
+        );
+    }
+
 }

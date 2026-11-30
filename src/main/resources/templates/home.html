@@ -7,23 +7,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Trang chủ - Electronic Store</title>
 <link rel="stylesheet" th:href="@{/css/style.css}">
+<link rel="stylesheet" th:href="@{/css/common.css}">
 </head>
 
 <body>
 
-	<header class="shop-header">
-
-		<div class="shop-logo">Electronic Store</div>
-
-		<div class="shop-user">
-			<span th:text="${account.fullName}"></span> <span class="role-badge"
-				th:text="${account.role}"
-				th:classappend="${isAdmin} ? ' admin-role' : ' user-role'"> </span>
-
-			<a th:href="@{/logout}" class="logout-btn">Đăng xuất</a>
-		</div>
-
-	</header>
+	<header th:replace="~{fragments/header :: header}"></header>
 
 	<main class="shop-container">
 
@@ -39,7 +28,24 @@
 				sản phẩm yêu thích nhé!</p>
 
 		</section>
+		<!-- Thanh tìm kiếm sản phẩm -->
+		<section class="home-search-section">
+			<form th:action="@{/home}" method="get" class="home-search-form">
 
+				<input type="text" name="keyword" th:value="${keyword}"
+					placeholder="Tìm kiếm sản phẩm theo tên hoặc mô tả...">
+
+				<!-- Giữ lại danh mục đang chọn khi tìm kiếm -->
+				<input type="hidden" name="categoryId"
+					th:if="${selectedCategoryId != null}"
+					th:value="${selectedCategoryId}">
+
+				<button type="submit">Tìm kiếm</button>
+
+				<a th:href="@{/home}">Xóa bộ lọc</a>
+
+			</form>
+		</section>
 		<!-- Sản phẩm -->
 		<section class="product-section">
 
@@ -47,15 +53,6 @@
 
 				<h2>Sản phẩm nổi bật</h2>
 
-				<!-- Các chức năng dành cho ADMIN -->
-				<div th:if="${isAdmin}" class="admin-home-actions">
-
-					<a th:href="@{/admin/products}" class="btn-add"> Quản lý sản
-						phẩm </a> <a th:href="@{/admin/categories}" class="btn-add"> Quản
-						lý danh mục </a> <a th:href="@{/admin/users}" class="btn-add">
-						Quản lý người dùng </a>
-
-				</div>
 
 				<!-- Chức năng dành cho USER -->
 				<a th:unless="${isAdmin}" href="#cart-section" class="btn-cart">
@@ -108,38 +105,47 @@
 				</div>
 
 				<!-- Khi chưa có sản phẩm -->
-				<p th:if="${#lists.isEmpty(products)}">Hiện chưa có sản phẩm
-					nào.</p>
+				<p th:if="${#lists.isEmpty(products)}" class="no-products">
+					Không tìm thấy sản phẩm phù hợp.</p>
 
 			</div>
 
 		</section>
+
 
 		<!-- Danh mục -->
 		<section class="category-section">
 
 			<div class="section-heading">
-
 				<h2>Danh mục sản phẩm</h2>
-
-				<a th:if="${isAdmin}" th:href="@{/admin/categories}" class="btn-add">
-					Quản lý danh mục </a>
-
 			</div>
 
 			<div class="category-grid">
 
-				<div class="category-card" th:each="category : ${categories}">
+				<!-- Hiển thị tất cả sản phẩm -->
+				<a th:href="@{/home(keyword=${keyword})}" class="category-card"
+					th:classappend="${selectedCategoryId == null} ? ' active-category' : ''">
+
+					<h3>Tất cả sản phẩm</h3>
+					<p>Hiển thị toàn bộ sản phẩm</p>
+
+				</a>
+
+				<!-- Danh sách danh mục từ database -->
+				<a class="category-card" th:each="category : ${categories}"
+					th:href="@{/home(keyword=${keyword}, categoryId=${category.id})}"
+					th:classappend="${selectedCategoryId != null and selectedCategoryId == category.id} ? ' active-category' : ''">
 
 					<h3 th:text="${category.name}"></h3>
 
 					<p th:text="${category.description}"></p>
 
-				</div>
+				</a>
 
 			</div>
 
 		</section>
+
 
 		<!-- Giỏ hàng: tạm thời chưa tích hợp database -->
 		<section class="cart-section" id="cart-section" th:unless="${isAdmin}">
@@ -157,6 +163,8 @@
 		</section>
 
 	</main>
+	<!-- Footer dùng chung -->
+	<footer th:replace="~{fragments/footer :: footer}"></footer>
 
 </body>
 </html>

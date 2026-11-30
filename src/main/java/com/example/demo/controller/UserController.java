@@ -37,16 +37,27 @@ public class UserController {
 	public String listUsers(@RequestParam(name = "keyword", defaultValue = "") String keyword,
 			@RequestParam(name = "page", defaultValue = "0") int page, HttpSession session, Model model) {
 
+		User account = (User) session.getAttribute("account");
+
+		if (account == null) {
+			return "redirect:/login";
+		}
+
 		if (!isAdmin(session)) {
 			return "redirect:/home";
 		}
 
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
+
 		Page<User> userPage;
+		
+		int pageSize = 2;
 
 		if (keyword.isBlank()) {
-			userPage = userService.getAllUsers(PageRequest.of(page, 5));
+			userPage = userService.getAllUsers(PageRequest.of(page, pageSize));
 		} else {
-			userPage = userService.searchUsers(keyword, PageRequest.of(page, 5));
+			userPage = userService.searchUsers(keyword, PageRequest.of(page, pageSize));
 		}
 
 		model.addAttribute("users", userPage.getContent());
@@ -61,9 +72,18 @@ public class UserController {
 	@GetMapping("/add")
 	public String addUserForm(HttpSession session, Model model) {
 
+		User account = (User) session.getAttribute("account");
+
+		if (account == null) {
+			return "redirect:/login";
+		}
+
 		if (!isAdmin(session)) {
 			return "redirect:/home";
 		}
+
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 
 		model.addAttribute("user", new User());
 
@@ -74,6 +94,12 @@ public class UserController {
 	@GetMapping("/edit/{id}")
 	public String editUserForm(@PathVariable("id") int id, HttpSession session, Model model) {
 
+		User account = (User) session.getAttribute("account");
+
+		if (account == null) {
+			return "redirect:/login";
+		}
+
 		if (!isAdmin(session)) {
 			return "redirect:/home";
 		}
@@ -83,13 +109,15 @@ public class UserController {
 		if (user == null) {
 			return "redirect:/admin/users";
 		}
+
 		if ("mdviz".equals(user.getUsername())) {
 			return "redirect:/admin/users";
 		}
 
-		// Không đưa mật khẩu đã mã hóa ra form
 		user.setPassword("");
 
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 		model.addAttribute("user", user);
 
 		return "admin/user/form";
@@ -104,6 +132,8 @@ public class UserController {
 		}
 
 		User account = (User) session.getAttribute("account");
+		model.addAttribute("account", account);
+		model.addAttribute("isAdmin", true);
 
 		// Không cho ADMIN tự thay đổi quyền tài khoản của mình
 		if (account.getId() == user.getId() && !"ADMIN".equals(user.getRole())) {

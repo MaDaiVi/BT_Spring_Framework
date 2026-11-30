@@ -949,3 +949,87 @@ body {
 	gap: 12px;
 	flex-wrap: wrap;
 }
+
+/* =========================
+   TÌM KIẾM TRANG CHỦ
+========================= */
+.home-search-section {
+	width: 90%;
+	max-width: 1300px;
+	margin: 25px auto;
+}
+
+.home-search-form {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.home-search-form input {
+	flex: 1;
+	padding: 13px 16px;
+	border: 1px solid #ddd;
+	border-radius: 8px;
+	font-size: 15px;
+	outline: none;
+}
+
+.home-search-form input:focus {
+	border-color: #2563eb;
+}
+
+.home-search-form button {
+	padding: 13px 22px;
+	border: none;
+	border-radius: 8px;
+	background: #2563eb;
+	color: white;
+	cursor: pointer;
+}
+
+.home-search-form button:hover {
+	background: #1d4ed8;
+}
+
+.home-search-form a {
+	color: #64748b;
+	text-decoration: none;
+	font-size: 14px;
+}
+
+/* =========================
+   DANH MỤC ĐƯỢC CHỌN
+========================= */
+.category-card {
+	display: block;
+	text-decoration: none;
+	color: inherit;
+	cursor: pointer;
+	transition: 0.2s;
+}
+
+.category-card:hover {
+	transform: translateY(-4px);
+	border-color: #2563eb;
+}
+
+.category-card.active-category {
+	border: 2px solid #2563eb;
+	background: #eff6ff;
+}
+
+.no-products {
+	text-align: center;
+	padding: 30px;
+	color: #64748b;
+}
+
+/* Responsive */
+@media ( max-width : 600px) {
+	.home-search-form {
+		flex-wrap: wrap;
+	}
+	.home-search-form input {
+		flex-basis: 100%;
+	}
+}	

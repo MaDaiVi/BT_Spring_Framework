@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+	<header th:fragment="header" class="main-header">
+		<div class="header-container">
+
+			<div class="header-left">
+				<img th:src="@{/images/MaDaiVi.jpg}" alt="Avatar"
+					class="header-avatar">
+
+				<div class="header-info">
+					<h2>Electronic Store</h2>
+					<p>Hệ thống quản lý cửa hàng điện tử</p>
+				</div>
+			</div>
+
+			<div class="header-user">
+				<span th:text="${account.fullName}"></span> <span class="role-badge"
+					th:text="${account.role}"
+					th:classappend="${isAdmin} ? ' admin-role' : ' user-role'">
+				</span>
+			</div>
+
+			<nav class="header-nav">
+				<a th:href="@{/home}">Trang chủ</a> <a th:if="${isAdmin}"
+					th:href="@{/admin/categories}"> Quản lý danh mục </a> <a
+					th:if="${isAdmin}" th:href="@{/admin/products}"> Quản lý sản
+					phẩm </a> <a th:if="${isAdmin}" th:href="@{/admin/users}"> Quản lý
+					người dùng </a> <a th:href="@{/logout}">Đăng xuất</a>
+			</nav>
+
+		</div>
+	</header>
+
+</body>
+</html>
